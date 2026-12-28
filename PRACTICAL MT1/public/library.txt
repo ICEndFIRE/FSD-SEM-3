@@ -1,0 +1,11 @@
+WELCOME TO THE LIBRARY MANAGEMENT SYSTEM
+
+Available Operations:
+
+1. View All Books
+2. Search Book by ID
+3. Add a New Book
+4. Update Book Details
+5. Delete a Book
+
+This file is served using the Node.js FS module.
