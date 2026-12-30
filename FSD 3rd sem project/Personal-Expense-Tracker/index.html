@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track expenses, income, budgets and savings goals in one private, browser-based finance dashboard.">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="#home">Personal Expense Tracker</a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">Menu</button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#home">Dashboard</a>
+        <a href="#add-expense">Transactions</a>
+        <a href="#budget">Budget</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#goals">Goals</a>
+      </nav>
+      <button id="theme-toggle" class="button button-secondary" type="button" aria-label="Switch to dark theme">Dark theme</button>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section id="home" class="section-block" aria-labelledby="home-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR MONEY, AT A GLANCE</p>
+          <h1 id="home-heading">Personal Expense Tracker</h1>
+          <p class="intro-copy">A clear view of your everyday spending, income and goals.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid" aria-label="Financial overview">
+        <div class="stat-box"><span class="stat-label">Total Expenses</span><strong id="dashboard-total">₹0.00</strong></div>
+        <div class="stat-box"><span class="stat-label">This Month</span><strong id="dashboard-month">₹0.00</strong></div>
+        <div class="stat-box"><span class="stat-label">Total Income</span><strong id="dashboard-income">₹0.00</strong></div>
+        <div class="stat-box"><span class="stat-label">Available Balance</span><strong id="dashboard-balance">₹0.00</strong></div>
+      </div>
+      <div class="budget-overview">
+        <div class="inline-heading"><h2>Monthly budget</h2><strong id="budget-caption">Set a budget to track progress</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Monthly budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="budget-progress"></span></div>
+        <p id="budget-status" class="muted-copy">No monthly budget set.</p>
+      </div>
+    </section>
+
+    <section id="add-expense" class="section-block bordered-section" aria-labelledby="transaction-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">RECORD A TRANSACTION</p><h2 id="transaction-heading">Add New Expense</h2></div>
+      </div>
+      <form id="expense-form">
+        <div class="form-grid">
+          <div class="form-field"><label for="expense-title">Expense title <span aria-hidden="true">*</span></label><input type="text" id="expense-title" name="title" maxlength="60" required></div>
+          <div class="form-field"><label for="expense-amount">Amount (₹) <span aria-hidden="true">*</span></label><input type="number" id="expense-amount" name="amount" min="0.01" step="0.01" required></div>
+          <div class="form-field"><label for="expense-category">Category <span aria-hidden="true">*</span></label><select id="expense-category" name="category" required><option value="">Select a category</option><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Housing</option><option>Health</option><option>Other</option></select></div>
+          <div class="form-field"><label for="expense-date">Date <span aria-hidden="true">*</span></label><input type="date" id="expense-date" name="date" required></div>
+          <div class="form-field"><label for="expense-payment">Payment method <span aria-hidden="true">*</span></label><select id="expense-payment" name="paymentMethod" required><option value="">Select a payment method</option><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></div>
+          <div class="form-field"><label for="expense-note">Note</label><input type="text" id="expense-note" name="note" maxlength="120"></div>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Add Expense</button><button class="button button-secondary" type="button" id="cancel-expense-edit" hidden>Cancel edit</button><p id="form-message" class="form-message" role="status" aria-live="polite"></p></div>
+      </form>
+    </section>
+
+    <section id="income" class="section-block bordered-section" aria-labelledby="income-heading">
+      <div class="section-heading"><div><p class="eyebrow">MONEY IN</p><h2 id="income-heading">Record Income</h2></div></div>
+      <form id="income-form">
+        <div class="form-grid">
+          <div class="form-field"><label for="income-source">Income source <span aria-hidden="true">*</span></label><input id="income-source" name="source" type="text" maxlength="60" required placeholder="e.g. Part-time work"></div>
+          <div class="form-field"><label for="income-amount">Amount (₹) <span aria-hidden="true">*</span></label><input id="income-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+          <div class="form-field"><label for="income-date">Date <span aria-hidden="true">*</span></label><input id="income-date" name="date" type="date" required></div>
+          <div class="form-field"><label for="income-note">Note</label><input id="income-note" name="note" type="text" maxlength="120"></div>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Add Income</button></div>
+      </form>
+      <div class="comparison-grid">
+        <div><span class="stat-label">Income this month</span><strong id="income-month">₹0.00</strong></div>
+        <div><span class="stat-label">Expenses this month</span><strong id="expense-month">₹0.00</strong></div>
+        <div><span class="stat-label">Monthly net</span><strong id="monthly-net">₹0.00</strong></div>
+      </div>
+    </section>
+
+    <section id="budget" class="section-block bordered-section" aria-labelledby="budget-heading">
+      <div class="section-heading"><div><p class="eyebrow">SPENDING LIMIT</p><h2 id="budget-heading">Monthly Budget</h2></div></div>
+      <form id="budget-form" class="compact-form">
+        <div class="form-field"><label for="budget-amount">Budget amount for <span id="budget-month-label"></span> (₹)</label><input id="budget-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+        <button class="button button-primary" type="submit">Save Budget</button>
+      </form>
+      <p id="budget-warning" class="budget-warning" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="recurring" class="section-block bordered-section" aria-labelledby="recurring-heading">
+      <div class="section-heading"><div><p class="eyebrow">AUTOMATE YOUR TRACKING</p><h2 id="recurring-heading">Recurring Expenses</h2></div></div>
+      <form id="recurring-form">
+        <div class="form-grid">
+          <div class="form-field"><label for="recurring-title">Expense title <span aria-hidden="true">*</span></label><input id="recurring-title" name="title" type="text" maxlength="60" required></div>
+          <div class="form-field"><label for="recurring-amount">Amount (₹) <span aria-hidden="true">*</span></label><input id="recurring-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+          <div class="form-field"><label for="recurring-category">Category</label><select id="recurring-category" name="category"><option>Housing</option><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Health</option><option>Other</option></select></div>
+          <div class="form-field"><label for="recurring-payment">Payment method</label><select id="recurring-payment" name="paymentMethod"><option>Bank transfer</option><option>Cash</option><option>UPI</option><option>Card</option><option>Other</option></select></div>
+          <div class="form-field"><label for="recurring-frequency">Frequency</label><select id="recurring-frequency" name="frequency"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option></select></div>
+          <div class="form-field"><label for="recurring-start">First due date <span aria-hidden="true">*</span></label><input id="recurring-start" name="startDate" type="date" required></div>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Add Recurring Expense</button><p class="muted-copy">Due occurrences are added automatically once and never duplicated.</p></div>
+      </form>
+      <div id="recurring-list" class="item-list" aria-live="polite"></div>
+    </section>
+
+    <section id="goals" class="section-block bordered-section" aria-labelledby="goals-heading">
+      <div class="section-heading"><div><p class="eyebrow">SAVE WITH PURPOSE</p><h2 id="goals-heading">Savings Goals</h2></div></div>
+      <form id="goal-form" class="compact-form">
+        <div class="form-field"><label for="goal-name">Goal name <span aria-hidden="true">*</span></label><input id="goal-name" name="name" type="text" maxlength="60" required placeholder="e.g. New laptop"></div>
+        <div class="form-field"><label for="goal-target">Target amount (₹) <span aria-hidden="true">*</span></label><input id="goal-target" name="target" type="number" min="0.01" step="0.01" required></div>
+        <div class="form-field"><label for="goal-initial">Starting contribution (₹)</label><input id="goal-initial" name="contributed" type="number" min="0" step="0.01" value="0"></div>
+        <button class="button button-primary" type="submit">Create Goal</button>
+      </form>
+      <div id="goal-list" class="goal-grid" aria-live="polite"></div>
+      <p id="goal-empty" class="empty-message">No savings goals yet. Create one to start tracking progress.</p>
+    </section>
+
+    <section id="analytics" class="section-block bordered-section" aria-labelledby="analytics-heading">
+      <div class="section-heading"><div><p class="eyebrow">SEE THE PATTERNS</p><h2 id="analytics-heading">Advanced Analytics</h2></div></div>
+      <div class="summary-list analytics-stats">
+        <div><dt>Average daily spend (this month)</dt><dd id="average-daily">₹0.00</dd></div>
+        <div><dt>Highest expense</dt><dd id="analytics-highest">None</dd></div>
+        <div><dt>Highest spending category</dt><dd id="highest-category">None</dd></div>
+        <div><dt>Expenses this week</dt><dd id="weekly-total">₹0.00</dd></div>
+      </div>
+      <div class="chart-grid">
+        <div class="chart-card"><h3>Monthly spending</h3><div id="monthly-chart" class="bar-chart" aria-label="Monthly expense comparison"></div></div>
+        <div class="chart-card"><h3>Last 7 days</h3><div id="weekly-chart" class="bar-chart" aria-label="Weekly expense analysis"></div></div>
+        <div class="chart-card"><h3>Spending by category</h3><div id="category-chart" class="bar-chart" aria-label="Category spending distribution"></div></div>
+      </div>
+    </section>
+
+    <section id="expenses" class="section-block bordered-section" aria-labelledby="expenses-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR RECORDS</p><h2 id="expenses-heading">Transactions</h2></div>
+        <div class="form-actions export-actions"><button id="export-csv" class="button button-secondary" type="button">Export CSV</button><button id="print-report" class="button button-secondary" type="button">Print report</button></div>
+      </div>
+      <div class="filter-grid">
+        <div class="form-field"><label for="expense-search">Search name</label><input type="search" id="expense-search" placeholder="Search transactions..."></div>
+        <div class="form-field"><label for="category-filter">Category</label><select id="category-filter"><option value="All">All categories</option><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Housing</option><option>Health</option><option>Other</option></select></div>
+        <div class="form-field"><label for="payment-filter">Payment method</label><select id="payment-filter"><option value="All">All methods</option><option>Cash</option><option>UPI</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></div>
+        <div class="form-field"><label for="type-filter">Type</label><select id="type-filter"><option value="All">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select></div>
+        <div class="form-field"><label for="date-from">From date</label><input type="date" id="date-from"></div>
+        <div class="form-field"><label for="date-to">To date</label><input type="date" id="date-to"></div>
+        <div class="form-field"><label for="amount-min">Minimum amount (₹)</label><input type="number" id="amount-min" min="0" step="0.01"></div>
+        <div class="form-field"><label for="amount-max">Maximum amount (₹)</label><input type="number" id="amount-max" min="0" step="0.01"></div>
+        <div class="form-field"><label for="sort-transactions">Sort by</label><select id="sort-transactions"><option value="date-desc">Date: newest first</option><option value="date-asc">Date: oldest first</option><option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option></select></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Title / source</th><th scope="col">Category</th><th scope="col">Payment</th><th scope="col" class="amount-cell">Amount</th><th scope="col">Action</th></tr></thead>
+          <tbody id="expense-table-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-message" class="empty-message" hidden>No transactions match your filters. Try changing your search or add a new record.</p>
+    </section>
+
+    <section id="summary" class="section-block bordered-section report-section" aria-labelledby="summary-heading">
+      <div class="section-heading"><div><p class="eyebrow">MONTHLY REPORT</p><h2 id="summary-heading">Financial Summary</h2></div><div class="form-field report-month-field"><label for="report-month">Month</label><input id="report-month" type="month"></div></div>
+      <dl class="summary-list">
+        <div><dt>Total income</dt><dd id="report-income">₹0.00</dd></div>
+        <div><dt>Total expenses</dt><dd id="report-expenses">₹0.00</dd></div>
+        <div><dt>Net balance</dt><dd id="report-net">₹0.00</dd></div>
+        <div><dt>Number of transactions</dt><dd id="report-count">0</dd></div>
+      </dl>
+      <div id="report-category-summary" class="report-breakdown"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><div class="footer-inner"><p><strong>Personal Expense Tracker</strong><br>© 2026</p><p>Your financial data stays in this browser.</p></div></footer>
+</body>
+</html>
